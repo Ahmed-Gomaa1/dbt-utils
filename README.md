@@ -1095,13 +1095,26 @@ This macro implements a cross-database mechanism to generate an arbitrarily long
 
 This macro implements a cross-database way to generate a hashed surrogate key using the fields specified.
 
+**Args:**
+
+- `field_list` (required): A list of fields to be included in the surrogate key
+- `trim` (optional, default: `false`): When set to `true`, trims leading and trailing whitespace from string fields before hashing. When `false`, preserves all whitespace in the input fields.
+
 **Usage:**
 
+Basic usage (without trim):
 ```sql
 {{ dbt_utils.generate_surrogate_key(['field_a', 'field_b'[,...]]) }}
 ```
 
-A precursor to this macro, `surrogate_key()`, treated nulls and blanks strings the same. If you need to enable this incorrect behaviour for backward compatibility reasons, add the following variable to your `dbt_project.yml`: 
+Usage with trim enabled:
+```sql
+{{ dbt_utils.generate_surrogate_key(['field_a', 'field_b'[,...]], trim=true) }}
+```
+
+When `trim=true`, the macro will remove leading and trailing whitespace from string fields before generating the hash. This is useful when dealing with data that may have inconsistent spacing but should be treated as identical values.
+
+A precursor to this macro, `surrogate_key()`, treated nulls and blanks strings the same. If you need to enable this incorrect behaviour for backward compatibility reasons, add the following variable to your `dbt_project.yml`:
 
 ```yaml
 #dbt_project.yml
